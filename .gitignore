@@ -1,0 +1,10 @@
+# Data lives on Google Drive, never in git (GEO files are re-downloadable; outputs are large).
+data/raw/*
+data/processed/*
+!.gitkeep
+*.parquet
+*.h5ad
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
