@@ -47,10 +47,10 @@ training at all.
 
 | Test | Result |
 |---|---|
-| Re-test of published 79-86% accuracy (GSE138746, nested CV 5x10) | best AUC 0.62; same model on one split 0.46, permutation p = 0.60 |
+| Re-test of published 79-86% accuracy (GSE138746, nested CV 5x10) | best AUC 0.61; same model on one split 0.48, permutation p = 0.58 |
 | Drug-specific vs pooled | no better; etanercept-only models below chance (11 responders) |
 | Pathways beyond composition (paired folds) | composition +0.16-0.20 over serostatus; pathways then -0.09-0.12 |
-| PBMC model on whole blood | AUC 0.29 (95% CI 0.18-0.42): direction reverses across tissue |
+| PBMC model on whole blood | AUC 0.33 (95% CI 0.20-0.47): direction reverses across tissue |
 | Leave-one-cohort-out, 3 blood cohorts | 0.38-0.63, every CI spans 0.5; adding PBMC training data hurts |
 | GSE129705 sub-cohort transfer | 0.72-0.77, but 0.30-0.49 within anti-CCP+ only: it was serostatus |
 | Serostatus | anti-CCP+ 74% vs 24% response in GSE129705; 35% vs 35% in GSE138746 |

@@ -17,9 +17,9 @@ blood) and 2 platforms (RNA-seq, microarray):
 - calibration and decision-curve analysis.
 
 ## What I found
-- A published ~86% accuracy re-tests at chance (AUC 0.46, permutation p = 0.60).
+- A published ~86% accuracy re-tests at chance (AUC 0.48, permutation p = 0.58).
 - Pathway scores add nothing beyond cell composition in any setting.
-- A PBMC-trained model reverses direction in whole blood (AUC 0.29), and PBMC training data harms whole-blood prediction.
+- A PBMC-trained model reverses direction in whole blood (AUC 0.33), and PBMC training data harms whole-blood prediction.
 - The best within-cohort "transcriptomic" signal collapses to anti-CCP serostatus, which itself does not replicate.
 - A 2026 39-gene interferon signature scores 0.62 on a clean whole-blood cohort and 0.49 on clean PBMC.
 
