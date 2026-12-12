@@ -53,8 +53,8 @@ if ! git config user.email >/dev/null; then
   exit 0
 fi
 
-git add -A
-git diff --cached --quiet || git commit -q -m "chore: scaffold ra-pgx-ml workspace (config, requirements, layout)"
+# Only the first run commits; re-runs must never sweep up work in progress.
+git rev-parse -q --verify HEAD >/dev/null || { git add -A; git commit -q -m "chore: scaffold ra-pgx-ml workspace (config, requirements, layout)"; }
 git log --oneline -1
 echo
 echo "Next: create an EMPTY GitHub repo named ra-pgx-ml, then:"

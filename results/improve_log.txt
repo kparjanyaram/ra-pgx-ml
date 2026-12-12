@@ -1,0 +1,95 @@
+E1_standard clinical elastic_net AUC 0.442
+E1_standard clinical random_forest AUC 0.414
+E1_standard composition elastic_net AUC 0.455
+E1_standard composition random_forest AUC 0.608
+E1_standard full elastic_net AUC 0.454
+E1_standard full random_forest AUC 0.520
+E1_moderate_as_responder clinical elastic_net AUC 0.446
+E1_moderate_as_responder clinical random_forest AUC 0.454
+E1_moderate_as_responder composition elastic_net AUC 0.467
+E1_moderate_as_responder composition random_forest AUC 0.489
+E1_moderate_as_responder full elastic_net AUC 0.456
+E1_moderate_as_responder full random_forest AUC 0.475
+E2_blood_counts labs elastic_net AUC 0.557
+E2_blood_counts labs random_forest AUC 0.572
+E2_blood_counts labs_composition elastic_net AUC 0.506
+E2_blood_counts labs_composition random_forest AUC 0.618
+permutation EN composition (moderate as responder): AUC 0.505, p=0.358
+              experiment      feature_set         model  n  responders  roc_auc  average_precision  balanced_accuracy  auc_p2_5  auc_p97_5
+             E1_standard         clinical   elastic_net 63          22    0.442              0.346              0.451     0.178      0.568
+             E1_standard         clinical random_forest 63          22    0.414              0.354              0.409     0.173      0.635
+             E1_standard      composition   elastic_net 63          22    0.455              0.352              0.478     0.211      0.500
+             E1_standard      composition random_forest 63          22    0.608              0.510              0.498     0.278      0.849
+             E1_standard             full   elastic_net 63          22    0.454              0.353              0.459     0.211      0.500
+             E1_standard             full random_forest 63          22    0.520              0.506              0.516     0.190      0.801
+E1_moderate_as_responder         clinical   elastic_net 80          39    0.446              0.472              0.464     0.268      0.604
+E1_moderate_as_responder         clinical random_forest 80          39    0.454              0.495              0.458     0.198      0.678
+E1_moderate_as_responder      composition   elastic_net 80          39    0.467              0.528              0.458     0.257      0.686
+E1_moderate_as_responder      composition random_forest 80          39    0.489              0.541              0.483     0.191      0.681
+E1_moderate_as_responder             full   elastic_net 80          39    0.456              0.498              0.466     0.191      0.632
+E1_moderate_as_responder             full random_forest 80          39    0.475              0.546              0.475     0.285      0.679
+         E2_blood_counts             labs   elastic_net 63          22    0.557              0.482              0.547     0.233      0.792
+         E2_blood_counts             labs random_forest 63          22    0.572              0.526              0.548     0.345      0.868
+         E2_blood_counts labs_composition   elastic_net 63          22    0.506              0.422              0.474     0.283      0.713
+         E2_blood_counts labs_composition random_forest 63          22    0.618              0.540              0.526     0.345      0.875
+  experiment           train      test          feature_set         model    mode  n_train  n_test   auc  ci_low  ci_high  constant
+E3_subcohort        Cohort 1  Cohort 2             clinical   elastic_net     raw       34      29 0.722   0.538    0.900     False
+E3_subcohort        Cohort 1  Cohort 2             clinical random_forest     raw       34      29 0.722   0.526    0.888     False
+E3_subcohort        Cohort 1  Cohort 2          composition   elastic_net     raw       34      29 0.500   0.500    0.500      True
+E3_subcohort        Cohort 1  Cohort 2          composition random_forest     raw       34      29 0.773   0.548    0.965     False
+E3_subcohort        Cohort 1  Cohort 2                 full   elastic_net     raw       34      29 0.500   0.500    0.500      True
+E3_subcohort        Cohort 1  Cohort 2                 full random_forest     raw       34      29 0.646   0.410    0.848     False
+E3_subcohort        Cohort 2  Cohort 1             clinical   elastic_net     raw       29      34 0.753   0.581    0.900     False
+E3_subcohort        Cohort 2  Cohort 1             clinical random_forest     raw       29      34 0.753   0.595    0.913     False
+E3_subcohort        Cohort 2  Cohort 1          composition   elastic_net     raw       29      34 0.757   0.572    0.924     False
+E3_subcohort        Cohort 2  Cohort 1          composition random_forest     raw       29      34 0.715   0.525    0.893     False
+E3_subcohort        Cohort 2  Cohort 1                 full   elastic_net     raw       29      34 0.625   0.411    0.821     False
+E3_subcohort        Cohort 2  Cohort 1                 full random_forest     raw       29      34 0.531   0.316    0.747     False
+     E4_loco      blood_only GSE129705          composition   elastic_net     raw       88      63 0.500   0.500    0.500      True
+     E4_loco      blood_only GSE129705          composition random_forest     raw       88      63 0.467   0.328    0.614     False
+     E4_loco blood_plus_pbmc GSE129705          composition   elastic_net     raw      151      63 0.500   0.500    0.500      True
+     E4_loco blood_plus_pbmc GSE129705          composition random_forest     raw      151      63 0.383   0.248    0.517     False
+     E4_loco      blood_only  GSE15258          composition   elastic_net     raw      105      46 0.597   0.440    0.762     False
+     E4_loco      blood_only  GSE15258          composition random_forest     raw      105      46 0.483   0.314    0.663     False
+     E4_loco blood_plus_pbmc  GSE15258          composition   elastic_net     raw      168      46 0.509   0.343    0.675     False
+     E4_loco blood_plus_pbmc  GSE15258          composition random_forest     raw      168      46 0.405   0.234    0.581     False
+     E4_loco      blood_only  GSE33377          composition   elastic_net     raw      109      42 0.623   0.430    0.810     False
+     E4_loco      blood_only  GSE33377          composition random_forest     raw      109      42 0.442   0.264    0.632     False
+     E4_loco blood_plus_pbmc  GSE33377          composition   elastic_net     raw      172      42 0.604   0.425    0.781     False
+     E4_loco blood_plus_pbmc  GSE33377          composition random_forest     raw      172      42 0.385   0.220    0.552     False
+     E4_loco      blood_only GSE129705          composition   elastic_net aligned       88      63 0.500   0.500    0.500      True
+     E4_loco      blood_only GSE129705          composition random_forest aligned       88      63 0.581   0.435    0.709     False
+     E4_loco blood_plus_pbmc GSE129705          composition   elastic_net aligned      151      63 0.500   0.500    0.500      True
+     E4_loco blood_plus_pbmc GSE129705          composition random_forest aligned      151      63 0.563   0.420    0.702     False
+     E4_loco      blood_only  GSE15258          composition   elastic_net aligned      105      46 0.536   0.365    0.698     False
+     E4_loco      blood_only  GSE15258          composition random_forest aligned      105      46 0.546   0.367    0.703     False
+     E4_loco blood_plus_pbmc  GSE15258          composition   elastic_net aligned      168      46 0.451   0.280    0.629     False
+     E4_loco blood_plus_pbmc  GSE15258          composition random_forest aligned      168      46 0.564   0.394    0.731     False
+     E4_loco      blood_only  GSE33377          composition   elastic_net aligned      109      42 0.625   0.431    0.805     False
+     E4_loco      blood_only  GSE33377          composition random_forest aligned      109      42 0.633   0.449    0.791     False
+     E4_loco blood_plus_pbmc  GSE33377          composition   elastic_net aligned      172      42 0.500   0.500    0.500      True
+     E4_loco blood_plus_pbmc  GSE33377          composition random_forest aligned      172      42 0.509   0.316    0.699     False
+     E4_loco      blood_only GSE129705 composition_pathways   elastic_net     raw       88      63 0.494   0.358    0.637     False
+     E4_loco      blood_only GSE129705 composition_pathways random_forest     raw       88      63 0.580   0.436    0.729     False
+     E4_loco blood_plus_pbmc GSE129705 composition_pathways   elastic_net     raw      151      63 0.463   0.314    0.624     False
+     E4_loco blood_plus_pbmc GSE129705 composition_pathways random_forest     raw      151      63 0.284   0.161    0.424     False
+     E4_loco      blood_only  GSE15258 composition_pathways   elastic_net     raw      105      46 0.519   0.349    0.683     False
+     E4_loco      blood_only  GSE15258 composition_pathways random_forest     raw      105      46 0.462   0.298    0.640     False
+     E4_loco blood_plus_pbmc  GSE15258 composition_pathways   elastic_net     raw      168      46 0.456   0.285    0.623     False
+     E4_loco blood_plus_pbmc  GSE15258 composition_pathways random_forest     raw      168      46 0.347   0.183    0.508     False
+     E4_loco      blood_only  GSE33377 composition_pathways   elastic_net     raw      109      42 0.576   0.387    0.761     False
+     E4_loco      blood_only  GSE33377 composition_pathways random_forest     raw      109      42 0.516   0.331    0.680     False
+     E4_loco blood_plus_pbmc  GSE33377 composition_pathways   elastic_net     raw      172      42 0.560   0.372    0.739     False
+     E4_loco blood_plus_pbmc  GSE33377 composition_pathways random_forest     raw      172      42 0.569   0.388    0.744     False
+     E4_loco      blood_only GSE129705 composition_pathways   elastic_net aligned       88      63 0.533   0.372    0.682     False
+     E4_loco      blood_only GSE129705 composition_pathways random_forest aligned       88      63 0.587   0.421    0.736     False
+     E4_loco blood_plus_pbmc GSE129705 composition_pathways   elastic_net aligned      151      63 0.461   0.321    0.600     False
+     E4_loco blood_plus_pbmc GSE129705 composition_pathways random_forest aligned      151      63 0.563   0.414    0.717     False
+     E4_loco      blood_only  GSE15258 composition_pathways   elastic_net aligned      105      46 0.511   0.333    0.681     False
+     E4_loco      blood_only  GSE15258 composition_pathways random_forest aligned      105      46 0.542   0.375    0.720     False
+     E4_loco blood_plus_pbmc  GSE15258 composition_pathways   elastic_net aligned      168      46 0.438   0.263    0.608     False
+     E4_loco blood_plus_pbmc  GSE15258 composition_pathways random_forest aligned      168      46 0.555   0.373    0.718     False
+     E4_loco      blood_only  GSE33377 composition_pathways   elastic_net aligned      109      42 0.588   0.403    0.771     False
+     E4_loco      blood_only  GSE33377 composition_pathways random_forest aligned      109      42 0.538   0.363    0.734     False
+     E4_loco blood_plus_pbmc  GSE33377 composition_pathways   elastic_net aligned      172      42 0.500   0.500    0.500      True
+     E4_loco blood_plus_pbmc  GSE33377 composition_pathways random_forest aligned      172      42 0.537   0.357    0.715     False

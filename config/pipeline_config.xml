@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- RA-PGx-ML pipeline configuration. Single source of truth for every script and notebook.
      Facts below were checked against GEO on 2026-12-11. -->
-<pipeline name="ra-pgx-ml" version="0.1.0" seed="42">
+<pipeline name="ra-pgx-ml" version="0.2.0" seed="42">
+
+  <!-- Tao et al. 2021 (PMID 32909363) already built drug-specific gene-level RF models on GSE138746 (85.9%/79% accuracy),
+       with no nested CV and no external cohort. This project asks a different question. -->
+  <study title="Is the anti-TNF response signal in blood transcriptomes just immune-cell composition?">
+    <aim id="1">Re-evaluate the published within-cohort accuracy under leakage-free repeated nested CV with a permutation null.</aim>
+    <aim id="2">Test whether pathway activity adds predictive value beyond cell composition plus serostatus (incremental AUC).</aim>
+    <aim id="3">Test cross-tissue transfer: PBMC-trained models on whole blood (GSE129705), composition-adjusted vs raw.</aim>
+  </study>
 
   <paths>
     <raw>data/raw</raw>
@@ -15,7 +23,8 @@
          ADA 38 / ETN 42 patients. EULAR at 6 mo: good 22, moderate 17, none 41 patients. -->
     <cohort id="GSE138746" role="discovery" pmid="32909363" platform="GPL20301">
       <miniml>https://ftp.ncbi.nlm.nih.gov/geo/series/GSE138nnn/GSE138746/miniml/GSE138746_family.xml.tgz</miniml>
-      <counts gene_id="ensembl">https://ftp.ncbi.nlm.nih.gov/geo/series/GSE138nnn/GSE138746/suppl/GSE138746_rawReadsData.csv.gz</counts>
+      <!-- Two header rows (sample name, lab ID): read with header=[0,1], keep level 0. Expect 60680 x 240. -->
+      <counts gene_id="ensembl" header_rows="2">https://ftp.ncbi.nlm.nih.gov/geo/series/GSE138nnn/GSE138746/suppl/GSE138746_rawReadsData.csv.gz</counts>
       <!-- PBMC is the closest tissue to the whole-blood validation cohort; monocytes/CD4 are secondary analyses. -->
       <cell_type primary="PBMC">PBMC,Monocytes,CD4+ T cells</cell_type>
       <timepoint>baseline</timepoint>
@@ -27,28 +36,51 @@
          (per-sample drug NOT reported). EULAR labels are Good vs None only: moderate responders were not sequenced. -->
     <cohort id="GSE129705" role="external_validation" pmid="31647025" platform="GPL16791">
       <miniml>https://ftp.ncbi.nlm.nih.gov/geo/series/GSE129nnn/GSE129705/miniml/GSE129705_family.xml.tgz</miniml>
-      <counts gene_id="symbol">https://ftp.ncbi.nlm.nih.gov/geo/series/GSE129nnn/GSE129705/suppl/GSE129705_c12-ra-wb-bl-mo3-processed-data-file.txt.gz</counts>
+      <!-- featureCounts layout: 5 annotation columns precede the counts. Expect 63 *-BL columns. -->
+      <counts gene_id="symbol" drop_cols="Chr,Start,End,Strand,Length">https://ftp.ncbi.nlm.nih.gov/geo/series/GSE129nnn/GSE129705/suppl/GSE129705_c12-ra-wb-bl-mo3-processed-data-file.txt.gz</counts>
       <cell_type primary="whole blood">whole blood</cell_type>
       <timepoint field="visit_time" keep="BASELINE"/>
       <fields response="eular_response" subject="subject_id" batch="cohort"/>
       <response_horizon_months>3</response_horizon_months>
     </cohort>
+
+    <!-- Extra blood cohorts (microarray, found by GEO search 2026-12-11) for leave-one-cohort-out validation.
+         Array values are already log-scale; features use within-sample z-scores, so platform scale does not matter. -->
+    <cohort id="GSE15258" role="blood_validation" platform="GPL570" tissue="whole blood">
+      <matrix>https://ftp.ncbi.nlm.nih.gov/geo/series/GSE15nnn/GSE15258/matrix/GSE15258_series_matrix.txt.gz</matrix>
+      <annotation symbol_col="Gene symbol">https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz</annotation>
+      <fields response="response to anti-tnf therapy"/>
+    </cohort>
+    <cohort id="GSE33377" role="blood_validation" platform="GPL5175" tissue="white blood cells">
+      <matrix>https://ftp.ncbi.nlm.nih.gov/geo/series/GSE33nnn/GSE33377/matrix/GSE33377_series_matrix.txt.gz</matrix>
+      <!-- No .annot file exists for GPL5175; GEO's platform table has symbols in field 2 of gene_assignment. -->
+      <annotation symbol_col="gene_assignment" file="GPL5175_table.txt">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL5175&amp;targ=self&amp;form=text&amp;view=data</annotation>
+      <fields response="response"/>
+    </cohort>
   </cohorts>
 
   <!-- Must be identical in both cohorts, so moderate is excluded (validation has no moderate class).
        Sensitivity analysis: rerun discovery with moderate merged into positive and report both. -->
+  <!-- Map labels at parse time and save only the mapped text: pandas reads the raw string "None" as NaN. -->
   <labels positive="responder" negative="non_responder">
     <map from="good" to="responder"/>
     <map from="Good" to="responder"/>
     <map from="no" to="non_responder"/>
     <map from="None" to="non_responder"/>
     <map from="moderate" to="exclude"/>
+    <map from="RESPONSE" to="responder"/>
+    <map from="NORESPONSE" to="non_responder"/>
+    <map from="MEDIUM" to="exclude"/>
+    <map from="NA" to="exclude"/>
+    <map from="anti-TNF responder" to="responder"/>
+    <map from="anti-TNF non-responder" to="non_responder"/>
   </labels>
 
   <qc>
     <min_library_size>5000000</min_library_size>
     <!-- Keep a gene if it has >= min_count reads in >= min_samples_frac of samples. Label-blind, so no y leakage. -->
-    <gene_filter min_count="10" min_samples_frac="0.2"/>
+    <!-- Fit on discovery only; validation is reindexed to the same genes so pathway gene lists match across cohorts. -->
+    <gene_filter min_count="10" min_samples_frac="0.2" apply_to="discovery"/>
     <pca_outlier_sd>3</pca_outlier_sd>
     <max_missing_frac>0.0</max_missing_frac>
   </qc>
@@ -103,9 +135,15 @@
       <arm id="ada_only" drugs="Adalimumab"/>
       <arm id="etn_only" drugs="Etanercept"/>
     </comparison>
+    <!-- Aim 2: nested feature sets, same CV splits, compared by paired AUC difference. Serostatus exists in both cohorts. -->
+    <feature_sets>
+      <set id="clinical">rf,anti_ccp</set>
+      <set id="composition">clinical,cell_markers</set>
+      <set id="full">clinical,cell_markers,progeny,msigdb</set>
+    </feature_sets>
     <metrics>roc_auc,average_precision,balanced_accuracy</metrics>
-    <!-- Label-permutation null: if real AUC is not clearly above this, there is no signal. -->
-    <permutation_test n="200"/>
+    <!-- Label-permutation null, outer loop run once: the full 10x repeated version is ~280k RF fits and outlives a Colab session. -->
+    <permutation_test n="200" outer_repeats="1" models="best"/>
   </ml>
 
   <explain method="shap" background_size="50" top_n="10"/>

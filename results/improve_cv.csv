@@ -1,0 +1,17 @@
+experiment,feature_set,model,n,responders,roc_auc,average_precision,balanced_accuracy,auc_p2_5,auc_p97_5
+E1_standard,clinical,elastic_net,63,22,0.442,0.346,0.451,0.178,0.568
+E1_standard,clinical,random_forest,63,22,0.414,0.354,0.409,0.173,0.635
+E1_standard,composition,elastic_net,63,22,0.455,0.352,0.478,0.211,0.5
+E1_standard,composition,random_forest,63,22,0.608,0.51,0.498,0.278,0.849
+E1_standard,full,elastic_net,63,22,0.454,0.353,0.459,0.211,0.5
+E1_standard,full,random_forest,63,22,0.52,0.506,0.516,0.19,0.801
+E1_moderate_as_responder,clinical,elastic_net,80,39,0.446,0.472,0.464,0.268,0.604
+E1_moderate_as_responder,clinical,random_forest,80,39,0.454,0.495,0.458,0.198,0.678
+E1_moderate_as_responder,composition,elastic_net,80,39,0.467,0.528,0.458,0.257,0.686
+E1_moderate_as_responder,composition,random_forest,80,39,0.489,0.541,0.483,0.191,0.681
+E1_moderate_as_responder,full,elastic_net,80,39,0.456,0.498,0.466,0.191,0.632
+E1_moderate_as_responder,full,random_forest,80,39,0.475,0.546,0.475,0.285,0.679
+E2_blood_counts,labs,elastic_net,63,22,0.557,0.482,0.547,0.233,0.792
+E2_blood_counts,labs,random_forest,63,22,0.572,0.526,0.548,0.345,0.868
+E2_blood_counts,labs_composition,elastic_net,63,22,0.506,0.422,0.474,0.283,0.713
+E2_blood_counts,labs_composition,random_forest,63,22,0.618,0.54,0.526,0.345,0.875

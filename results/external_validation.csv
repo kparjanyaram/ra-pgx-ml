@@ -1,0 +1,13 @@
+arm,feature_set,model,mode,n,cv_auc,external_auc,ci_low,ci_high
+pooled,clinical,elastic_net,raw,63,0.442,0.5,0.5,0.5
+pooled,clinical,elastic_net,cohort_aligned,63,0.442,0.5,0.5,0.5
+pooled,composition,random_forest,raw,63,0.618,0.293,0.175,0.424
+pooled,composition,random_forest,cohort_aligned,63,0.618,0.364,0.225,0.505
+pooled,full,random_forest,raw,63,0.526,0.288,0.161,0.421
+pooled,full,random_forest,cohort_aligned,63,0.526,0.499,0.346,0.649
+ada_only,clinical,xgboost,raw,63,0.553,0.564,0.42,0.714
+ada_only,clinical,xgboost,cohort_aligned,63,0.553,0.273,0.161,0.375
+ada_only,composition,xgboost,raw,63,0.602,0.572,0.422,0.715
+ada_only,composition,xgboost,cohort_aligned,63,0.602,0.495,0.359,0.645
+ada_only,full,elastic_net,raw,63,0.471,0.509,0.364,0.654
+ada_only,full,elastic_net,cohort_aligned,63,0.471,0.501,0.354,0.637

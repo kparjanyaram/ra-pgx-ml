@@ -1,0 +1,61 @@
+experiment,train,test,feature_set,model,mode,n_train,n_test,auc,ci_low,ci_high,constant
+E3_subcohort,Cohort 1,Cohort 2,clinical,elastic_net,raw,34,29,0.722,0.538,0.9,False
+E3_subcohort,Cohort 1,Cohort 2,clinical,random_forest,raw,34,29,0.722,0.526,0.888,False
+E3_subcohort,Cohort 1,Cohort 2,composition,elastic_net,raw,34,29,0.5,0.5,0.5,True
+E3_subcohort,Cohort 1,Cohort 2,composition,random_forest,raw,34,29,0.773,0.548,0.965,False
+E3_subcohort,Cohort 1,Cohort 2,full,elastic_net,raw,34,29,0.5,0.5,0.5,True
+E3_subcohort,Cohort 1,Cohort 2,full,random_forest,raw,34,29,0.646,0.41,0.848,False
+E3_subcohort,Cohort 2,Cohort 1,clinical,elastic_net,raw,29,34,0.753,0.581,0.9,False
+E3_subcohort,Cohort 2,Cohort 1,clinical,random_forest,raw,29,34,0.753,0.595,0.913,False
+E3_subcohort,Cohort 2,Cohort 1,composition,elastic_net,raw,29,34,0.757,0.572,0.924,False
+E3_subcohort,Cohort 2,Cohort 1,composition,random_forest,raw,29,34,0.715,0.525,0.893,False
+E3_subcohort,Cohort 2,Cohort 1,full,elastic_net,raw,29,34,0.625,0.411,0.821,False
+E3_subcohort,Cohort 2,Cohort 1,full,random_forest,raw,29,34,0.531,0.316,0.747,False
+E4_loco,blood_only,GSE129705,composition,elastic_net,raw,88,63,0.5,0.5,0.5,True
+E4_loco,blood_only,GSE129705,composition,random_forest,raw,88,63,0.467,0.328,0.614,False
+E4_loco,blood_plus_pbmc,GSE129705,composition,elastic_net,raw,151,63,0.5,0.5,0.5,True
+E4_loco,blood_plus_pbmc,GSE129705,composition,random_forest,raw,151,63,0.383,0.248,0.517,False
+E4_loco,blood_only,GSE15258,composition,elastic_net,raw,105,46,0.597,0.44,0.762,False
+E4_loco,blood_only,GSE15258,composition,random_forest,raw,105,46,0.483,0.314,0.663,False
+E4_loco,blood_plus_pbmc,GSE15258,composition,elastic_net,raw,168,46,0.509,0.343,0.675,False
+E4_loco,blood_plus_pbmc,GSE15258,composition,random_forest,raw,168,46,0.405,0.234,0.581,False
+E4_loco,blood_only,GSE33377,composition,elastic_net,raw,109,42,0.623,0.43,0.81,False
+E4_loco,blood_only,GSE33377,composition,random_forest,raw,109,42,0.442,0.264,0.632,False
+E4_loco,blood_plus_pbmc,GSE33377,composition,elastic_net,raw,172,42,0.604,0.425,0.781,False
+E4_loco,blood_plus_pbmc,GSE33377,composition,random_forest,raw,172,42,0.385,0.22,0.552,False
+E4_loco,blood_only,GSE129705,composition,elastic_net,aligned,88,63,0.5,0.5,0.5,True
+E4_loco,blood_only,GSE129705,composition,random_forest,aligned,88,63,0.581,0.435,0.709,False
+E4_loco,blood_plus_pbmc,GSE129705,composition,elastic_net,aligned,151,63,0.5,0.5,0.5,True
+E4_loco,blood_plus_pbmc,GSE129705,composition,random_forest,aligned,151,63,0.563,0.42,0.702,False
+E4_loco,blood_only,GSE15258,composition,elastic_net,aligned,105,46,0.536,0.365,0.698,False
+E4_loco,blood_only,GSE15258,composition,random_forest,aligned,105,46,0.546,0.367,0.703,False
+E4_loco,blood_plus_pbmc,GSE15258,composition,elastic_net,aligned,168,46,0.451,0.28,0.629,False
+E4_loco,blood_plus_pbmc,GSE15258,composition,random_forest,aligned,168,46,0.564,0.394,0.731,False
+E4_loco,blood_only,GSE33377,composition,elastic_net,aligned,109,42,0.625,0.431,0.805,False
+E4_loco,blood_only,GSE33377,composition,random_forest,aligned,109,42,0.633,0.449,0.791,False
+E4_loco,blood_plus_pbmc,GSE33377,composition,elastic_net,aligned,172,42,0.5,0.5,0.5,True
+E4_loco,blood_plus_pbmc,GSE33377,composition,random_forest,aligned,172,42,0.509,0.316,0.699,False
+E4_loco,blood_only,GSE129705,composition_pathways,elastic_net,raw,88,63,0.494,0.358,0.637,False
+E4_loco,blood_only,GSE129705,composition_pathways,random_forest,raw,88,63,0.58,0.436,0.729,False
+E4_loco,blood_plus_pbmc,GSE129705,composition_pathways,elastic_net,raw,151,63,0.463,0.314,0.624,False
+E4_loco,blood_plus_pbmc,GSE129705,composition_pathways,random_forest,raw,151,63,0.284,0.161,0.424,False
+E4_loco,blood_only,GSE15258,composition_pathways,elastic_net,raw,105,46,0.519,0.349,0.683,False
+E4_loco,blood_only,GSE15258,composition_pathways,random_forest,raw,105,46,0.462,0.298,0.64,False
+E4_loco,blood_plus_pbmc,GSE15258,composition_pathways,elastic_net,raw,168,46,0.456,0.285,0.623,False
+E4_loco,blood_plus_pbmc,GSE15258,composition_pathways,random_forest,raw,168,46,0.347,0.183,0.508,False
+E4_loco,blood_only,GSE33377,composition_pathways,elastic_net,raw,109,42,0.576,0.387,0.761,False
+E4_loco,blood_only,GSE33377,composition_pathways,random_forest,raw,109,42,0.516,0.331,0.68,False
+E4_loco,blood_plus_pbmc,GSE33377,composition_pathways,elastic_net,raw,172,42,0.56,0.372,0.739,False
+E4_loco,blood_plus_pbmc,GSE33377,composition_pathways,random_forest,raw,172,42,0.569,0.388,0.744,False
+E4_loco,blood_only,GSE129705,composition_pathways,elastic_net,aligned,88,63,0.533,0.372,0.682,False
+E4_loco,blood_only,GSE129705,composition_pathways,random_forest,aligned,88,63,0.587,0.421,0.736,False
+E4_loco,blood_plus_pbmc,GSE129705,composition_pathways,elastic_net,aligned,151,63,0.461,0.321,0.6,False
+E4_loco,blood_plus_pbmc,GSE129705,composition_pathways,random_forest,aligned,151,63,0.563,0.414,0.717,False
+E4_loco,blood_only,GSE15258,composition_pathways,elastic_net,aligned,105,46,0.511,0.333,0.681,False
+E4_loco,blood_only,GSE15258,composition_pathways,random_forest,aligned,105,46,0.542,0.375,0.72,False
+E4_loco,blood_plus_pbmc,GSE15258,composition_pathways,elastic_net,aligned,168,46,0.438,0.263,0.608,False
+E4_loco,blood_plus_pbmc,GSE15258,composition_pathways,random_forest,aligned,168,46,0.555,0.373,0.718,False
+E4_loco,blood_only,GSE33377,composition_pathways,elastic_net,aligned,109,42,0.588,0.403,0.771,False
+E4_loco,blood_only,GSE33377,composition_pathways,random_forest,aligned,109,42,0.538,0.363,0.734,False
+E4_loco,blood_plus_pbmc,GSE33377,composition_pathways,elastic_net,aligned,172,42,0.5,0.5,0.5,True
+E4_loco,blood_plus_pbmc,GSE33377,composition_pathways,random_forest,aligned,172,42,0.537,0.357,0.715,False

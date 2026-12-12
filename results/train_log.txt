@@ -1,0 +1,84 @@
+pooled clinical elastic_net AUC 0.442
+pooled clinical random_forest AUC 0.414
+pooled clinical xgboost AUC 0.423
+pooled composition elastic_net AUC 0.450
+pooled composition random_forest AUC 0.618
+pooled composition xgboost AUC 0.587
+pooled full elastic_net AUC 0.455
+pooled full random_forest AUC 0.526
+pooled full xgboost AUC 0.467
+ada_only clinical elastic_net AUC 0.477
+ada_only clinical random_forest AUC 0.538
+ada_only clinical xgboost AUC 0.553
+ada_only composition elastic_net AUC 0.483
+ada_only composition random_forest AUC 0.481
+ada_only composition xgboost AUC 0.603
+ada_only full elastic_net AUC 0.471
+ada_only full random_forest AUC 0.430
+ada_only full xgboost AUC 0.466
+etn_only clinical elastic_net AUC 0.450
+etn_only clinical random_forest AUC 0.296
+etn_only clinical xgboost AUC 0.315
+etn_only composition elastic_net AUC 0.412
+etn_only composition random_forest AUC 0.360
+etn_only composition xgboost AUC 0.260
+etn_only full elastic_net AUC 0.424
+etn_only full random_forest AUC 0.395
+etn_only full xgboost AUC 0.343
+
+AUC gain composition - clinical (mean, share of folds > 0):
+                         mean  frac_pos
+arm      model                         
+ada_only elastic_net    0.006      0.36
+         random_forest -0.057      0.42
+         xgboost        0.050      0.58
+etn_only elastic_net   -0.038      0.16
+         random_forest  0.064      0.58
+         xgboost       -0.055      0.36
+pooled   elastic_net    0.008      0.26
+         random_forest  0.204      0.78
+         xgboost        0.164      0.72
+
+AUC gain full - composition (mean, share of folds > 0):
+                         mean  frac_pos
+arm      model                         
+ada_only elastic_net   -0.013      0.36
+         random_forest -0.051      0.34
+         xgboost       -0.137      0.18
+etn_only elastic_net    0.012      0.24
+         random_forest  0.036      0.40
+         xgboost        0.083      0.60
+pooled   elastic_net    0.005      0.16
+         random_forest -0.092      0.34
+         xgboost       -0.120      0.12
+
+      arm feature_set         model  n  auc_mean  auc_p2_5  auc_p97_5  pr_auc  bal_acc
+ada_only    clinical   elastic_net 29     0.477     0.147      0.744   0.396    0.498
+ada_only    clinical random_forest 29     0.538     0.147      0.866   0.454    0.524
+ada_only    clinical       xgboost 29     0.553     0.125      0.875   0.473    0.506
+ada_only composition   elastic_net 29     0.483     0.025      0.975   0.503    0.488
+ada_only composition random_forest 29     0.481     0.114      1.000   0.568    0.484
+ada_only composition       xgboost 29     0.602     0.028      0.975   0.634    0.579
+ada_only        full   elastic_net 29     0.471     0.000      0.750   0.464    0.468
+ada_only        full random_forest 29     0.430     0.000      1.000   0.514    0.448
+ada_only        full       xgboost 29     0.466     0.028      0.866   0.528    0.463
+etn_only    clinical   elastic_net 34     0.450     0.200      0.500   0.319    0.462
+etn_only    clinical random_forest 34     0.296     0.023      0.532   0.296    0.349
+etn_only    clinical       xgboost 34     0.315     0.023      0.550   0.303    0.455
+etn_only composition   elastic_net 34     0.412     0.100      0.500   0.329    0.424
+etn_only composition random_forest 34     0.360     0.000      0.739   0.369    0.380
+etn_only composition       xgboost 34     0.260     0.000      0.597   0.335    0.383
+etn_only        full   elastic_net 34     0.424     0.087      0.677   0.341    0.443
+etn_only        full random_forest 34     0.395     0.000      0.800   0.421    0.445
+etn_only        full       xgboost 34     0.343     0.000      0.700   0.372    0.392
+  pooled    clinical   elastic_net 63     0.442     0.178      0.568   0.346    0.451
+  pooled    clinical random_forest 63     0.414     0.173      0.635   0.354    0.409
+  pooled    clinical       xgboost 63     0.423     0.151      0.674   0.365    0.493
+  pooled composition   elastic_net 63     0.450     0.192      0.500   0.345    0.476
+  pooled composition random_forest 63     0.618     0.271      0.899   0.521    0.492
+  pooled composition       xgboost 63     0.587     0.389      0.804   0.501    0.526
+  pooled        full   elastic_net 63     0.455     0.200      0.500   0.350    0.474
+  pooled        full random_forest 63     0.526     0.211      0.834   0.495    0.521
+  pooled        full       xgboost 63     0.467     0.188      0.683   0.438    0.463
+
+Permutation (composition/random_forest): AUC 0.464, null mean 0.496, p=0.602

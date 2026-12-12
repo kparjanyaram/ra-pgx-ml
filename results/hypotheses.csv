@@ -1,0 +1,24 @@
+analysis,cohort,feature,model,n,responders,auc,ci_low,ci_high,note
+H3_ccp_positive_only,Cohort 1->Cohort 2,composition,elastic_net,21,,0.5,0.5,0.5,constant prediction
+H3_ccp_positive_only,Cohort 1->Cohort 2,composition,random_forest,21,,0.45,0.111,0.834,
+H3_ccp_positive_only,Cohort 1->Cohort 2,full,elastic_net,21,,0.5,0.5,0.5,constant prediction
+H3_ccp_positive_only,Cohort 1->Cohort 2,full,random_forest,21,,0.3,0.053,0.611,
+H3_ccp_positive_only,Cohort 2->Cohort 1,composition,elastic_net,21,,0.489,0.112,0.867,
+H3_ccp_positive_only,Cohort 2->Cohort 1,composition,random_forest,21,,0.4,0.111,0.725,
+H3_ccp_positive_only,Cohort 2->Cohort 1,full,elastic_net,21,,0.4,0.044,0.809,
+H3_ccp_positive_only,Cohort 2->Cohort 1,full,random_forest,21,,0.322,0.0,0.738,
+H2_nlr_proxy,GSE138746,NLR proxy,none (fixed),63,22.0,0.431,0.286,0.585,PBMC: no neutrophils by design
+H2_nlr_proxy,GSE138746 anti-CCP+,NLR proxy,none (fixed),46,16.0,0.379,0.201,0.565,PBMC: no neutrophils by design
+H2_nlr_proxy,GSE129705,NLR proxy,none (fixed),63,36.0,0.633,0.482,0.774,
+H2_nlr_proxy,GSE129705 anti-CCP+,NLR proxy,none (fixed),42,31.0,0.66,0.417,0.855,
+H2_nlr_proxy,GSE15258,NLR proxy,none (fixed),46,24.0,0.513,0.335,0.681,
+H2_nlr_proxy,GSE33377,NLR proxy,none (fixed),42,18.0,0.59,0.4,0.757,
+H2_nlr_proxy,3 blood cohorts pooled,NLR proxy,none (fixed),151,78.0,0.582,0.487,0.669,within-cohort z
+H1_published_signature,GSE138746,recurrent_39_PMID42370093 (38/39 genes),none (fixed),63,22.0,0.487,0.346,0.627,clean test
+H1_published_signature,GSE129705,recurrent_39_PMID42370093 (39/39 genes),none (fixed),63,36.0,0.59,0.429,0.741,circular: used in discovery
+H1_published_signature,GSE15258,recurrent_39_PMID42370093 (37/39 genes),none (fixed),46,24.0,0.616,0.437,0.78,clean test
+H1_published_signature,GSE33377,recurrent_39_PMID42370093 (37/39 genes),none (fixed),42,18.0,0.678,0.505,0.83,circular: used in discovery
+H1_published_signature,GSE138746,top_ranked_PMID42370093 (7/7 genes),none (fixed),63,22.0,0.469,0.326,0.617,clean test
+H1_published_signature,GSE129705,top_ranked_PMID42370093 (7/7 genes),none (fixed),63,36.0,0.556,0.405,0.701,circular: used in discovery
+H1_published_signature,GSE15258,top_ranked_PMID42370093 (7/7 genes),none (fixed),46,24.0,0.638,0.46,0.796,clean test
+H1_published_signature,GSE33377,top_ranked_PMID42370093 (7/7 genes),none (fixed),42,18.0,0.648,0.469,0.813,circular: used in discovery

@@ -1,0 +1,2 @@
+experiment,feature_set,model,observed_auc,null_mean,null_p95,p_value
+E1_moderate_as_responder,composition,elastic_net,0.505,0.498,0.63,0.358
