@@ -1,0 +1,88 @@
+
+=== fetch + checksum (15:45:02)
+checksums OK
+
+=== parse GEO XML (15:45:07)
+GSE138746 (43059, 240) {('CD4+ T cells', 'Adalimumab', 'exclude'): 9, ('CD4+ T cells', 'Adalimumab', 'non_responder'): 18, ('CD4+ T cells', 'Adalimumab', 'responder'): 11, ('CD4+ T cells', 'Etanercept', 'exclude'): 8, ('CD4+ T cells', 'Etanercept', 'non_responder'): 23, ('CD4+ T cells', 'Etanercept', 'responder'): 11, ('Monocytes', 'Adalimumab', 'exclude'): 9, ('Monocytes', 'Adalimumab', 'non_responder'): 18, ('Monocytes', 'Adalimumab', 'responder'): 11, ('Monocytes', 'Etanercept', 'exclude'): 8, ('Monocytes', 'Etanercept', 'non_responder'): 23, ('Monocytes', 'Etanercept', 'responder'): 11, ('PBMC', 'Adalimumab', 'exclude'): 9, ('PBMC', 'Adalimumab', 'non_responder'): 18, ('PBMC', 'Adalimumab', 'responder'): 11, ('PBMC', 'Etanercept', 'exclude'): 8, ('PBMC', 'Etanercept', 'non_responder'): 23, ('PBMC', 'Etanercept', 'responder'): 11}
+GSE129705 (25370, 63) {('whole blood', 'anti-TNF (IFX/ADA)', 'non_responder'): 27, ('whole blood', 'anti-TNF (IFX/ADA)', 'responder'): 36}
+GSE15258 (20848, 86) {('whole blood', 'anti-TNF', 'exclude'): 40, ('whole blood', 'anti-TNF', 'non_responder'): 22, ('whole blood', 'anti-TNF', 'responder'): 24}
+GSE33377 (17324, 42) {('white blood cells', 'anti-TNF', 'non_responder'): 24, ('white blood cells', 'anti-TNF', 'responder'): 18}
+
+=== QC, VST, DE (15:45:49)
+Fitting dispersions...
+... done in 0.23 seconds.
+
+Fitting MAP dispersions...
+... done in 0.26 seconds.
+
+Fitting LFCs...
+... done in 0.23 seconds.
+
+Fitting dispersions...
+... done in 0.28 seconds.
+
+Fitting MAP dispersions...
+... done in 0.30 seconds.
+
+Fitting LFCs...
+... done in 0.24 seconds.
+
+Fitting dispersions...
+... done in 0.40 seconds.
+
+Fitting MAP dispersions...
+... done in 0.41 seconds.
+
+Fitting LFCs...
+... done in 0.33 seconds.
+
+Fitting dispersions...
+... done in 0.33 seconds.
+
+Fitting MAP dispersions...
+... done in 0.31 seconds.
+
+Fitting LFCs...
+... done in 0.27 seconds.
+
+Fit type used for VST : parametric
+libsize min 1.50e+07; genes kept 16438/43059; PCA outliers ['PBMC_A_g_09']
+     arm  n  responders  genes_tested  padj_lt_alpha top_gene  top_gene_padj  top_gene_insample_auc
+  pooled 63          22         16438              0     UACA       0.999891               0.745011
+ada_only 29          11         16438              1   IFIT1B       0.000343               0.858586
+etn_only 34          11         16438              0  SIGLEC1       0.999577               0.731225
+
+=== pathway features (15:54:10)
+GSE138746 (240, 17) genes 10581
+GSE129705 (63, 17) genes 10581
+GSE15258 (86, 17) genes 10581
+GSE33377 (42, 17) genes 10581
+
+=== nested CV + permutation (15:54:56)
+pooled clinical elastic_net AUC 0.442
+pooled clinical random_forest AUC 0.414
+pooled clinical xgboost AUC 0.423
+pooled composition elastic_net AUC 0.455
+pooled composition random_forest AUC 0.608
+pooled composition xgboost AUC 0.594
+pooled full elastic_net AUC 0.454
+pooled full random_forest AUC 0.520
+pooled full xgboost AUC 0.459
+ada_only clinical elastic_net AUC 0.477
+ada_only clinical random_forest AUC 0.538
+ada_only clinical xgboost AUC 0.553
+ada_only composition elastic_net AUC 0.472
+ada_only composition random_forest AUC 0.494
+ada_only composition xgboost AUC 0.594
+ada_only full elastic_net AUC 0.435
+ada_only full random_forest AUC 0.443
+ada_only full xgboost AUC 0.403
+etn_only clinical elastic_net AUC 0.450
+etn_only clinical random_forest AUC 0.296
+etn_only clinical xgboost AUC 0.315
+etn_only composition elastic_net AUC 0.414
+etn_only composition random_forest AUC 0.430
+etn_only composition xgboost AUC 0.325
+etn_only full elastic_net AUC 0.431
+etn_only full random_forest AUC 0.399
+etn_only full xgboost AUC 0.308

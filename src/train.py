@@ -5,6 +5,7 @@ each outer training fold; the outer test fold is never seen. All feature sets us
 Writes results/cv_scores.csv, results/cv_summary.csv, results/permutation.csv. Run: python src/train.py
 """
 import importlib
+import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -75,7 +76,9 @@ if __name__ == "__main__":
     outer = RepeatedStratifiedKFold(n_splits=int(CV.get("outer_folds")), n_repeats=int(CV.get("outer_repeats")),
                                     random_state=SEED)
     rows = []
-    for arm in ML.iter("arm"):
+    # RESUME=1 reuses a finished CV run (cv_scores.csv) and only redoes the permutation test.
+    resume = os.environ.get("RESUME") == "1" and (R / "cv_scores.csv").exists()
+    for arm in ([] if resume else ML.iter("arm")):
         m = df["drug"].isin(arm.get("drugs").split(","))
         for sid, s in sets.items():
             X = df.loc[m, feature_cols(df, s, sets)]
@@ -86,7 +89,7 @@ if __name__ == "__main__":
                                      n=int(m.sum()), n_features=X.shape[1],
                                      **{k: cv[f"test_{k}"][i] for k in SCORING}))
                 print(arm.get("id"), sid, model_el.get("id"), f"AUC {np.mean(cv['test_roc_auc']):.3f}", flush=True)
-    scores = pd.DataFrame(rows)
+    scores = pd.read_csv(R / "cv_scores.csv") if resume else pd.DataFrame(rows)
     scores.to_csv(R / "cv_scores.csv", index=False)
 
     q = lambda p: (lambda s: s.quantile(p))
