@@ -131,6 +131,10 @@ if (R / "hypotheses.csv").exists():
          "response). H1: the 39-gene recurrent signature and 7-gene top-ranked set from PMID 42370093, scored without "
          "training; cohorts that paper used for discovery are marked circular.")
     table(pd.read_csv(R / "hypotheses.csv").drop(columns=["responders"]))
+if (R / "calibration.csv").exists():
+    doc.add_heading("Calibration and decision curve (NLR proxy, out-of-cohort)", 2)
+    table(pd.read_csv(R / "calibration.csv"))
+    figure("calibration_dca.png", "Calibration (left) and decision curve (right) for the out-of-cohort NLR proxy model.")
 figure("shap_summary.png", "Figure 2. SHAP summary of the pooled full model.")
 figure("shap_waterfall.png", "Figure 3. SHAP breakdown for the most confident predicted non-responder.")
 if (R / "findings.txt").exists():
