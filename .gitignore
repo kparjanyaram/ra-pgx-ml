@@ -1,11 +1,5 @@
-# Data lives on Google Drive, never in git (GEO files are re-downloadable; outputs are large).
-data/raw/*
-data/processed/*
-!.gitkeep
-*.parquet
-*.h5ad
+# Data, processed matrices and models are committed so the repo is a complete snapshot (largest file 87 MB < GitHub's 100 MB limit).
 __pycache__/
 .ipynb_checkpoints/
 .venv/
 .env
-models/
