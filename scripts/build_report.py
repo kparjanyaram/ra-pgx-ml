@@ -154,8 +154,10 @@ doc.add_heading("8. Limitations", 1)
 bullets([
     "Small n: 63 PBMC patients (22 responders); drug-specific arms have 11 responders each.",
     "Validation mismatch: whole blood vs PBMC, 3 vs 6 months, no etanercept, drug not recorded per sample.",
-    "Moderate responders excluded to match the validation labels; a sensitivity analysis is planned.",
-    "Gene universe reduced to genes measured in both cohorts after Ensembl-to-symbol mapping.",
+    "Moderate responders excluded to match the validation labels; sensitivity analysis E1 (moderate counted as responders) changed nothing.",
+    "Gene universe reduced to the 10,581 genes measured in all four cohorts after probe/Ensembl-to-symbol mapping.",
+    "The NLR proxy is marker-gene based and is not checked against measured blood counts (no cohort reports them).",
+    "Many configurations were compared in E1-E4; only the pre-specified H1-H3 tests are free of selection.",
 ])
 
 doc.add_heading("9. Daily progress reports", 1)
@@ -166,6 +168,10 @@ for date, g in log.groupby("date", sort=True):
         p = doc.add_paragraph(style="List Bullet")
         p.add_run(r["work"] + ". ").bold = True
         p.add_run(r["outcome"])
+
+doc.add_heading("10. References", 1)
+for _, r in pd.read_csv(D / "references.csv").iterrows():
+    doc.add_paragraph(f"{r['citation']}. PMID {r['pmid']}.", style="List Number")
 
 doc.save(OUT)
 print("wrote", OUT)

@@ -49,7 +49,7 @@ training at all.
 |---|---|
 | Re-test of published 79-86% accuracy (GSE138746, nested CV 5x10) | best AUC 0.61; same model on one split 0.48, permutation p = 0.58 |
 | Drug-specific vs pooled | no better; etanercept-only models below chance (11 responders) |
-| Pathways beyond composition (paired folds) | composition +0.16-0.20 over serostatus; pathways then -0.09-0.12 |
+| Pathways beyond composition (paired folds) | composition +0.17-0.19 over serostatus; pathways then -0.09 to -0.14 |
 | PBMC model on whole blood | AUC 0.33 (95% CI 0.20-0.47): direction reverses across tissue |
 | Leave-one-cohort-out, 3 blood cohorts | 0.38-0.63, every CI spans 0.5; adding PBMC training data hurts |
 | GSE129705 sub-cohort transfer | 0.72-0.77, but 0.30-0.49 within anti-CCP+ only: it was serostatus |
@@ -82,8 +82,13 @@ All data are public GEO downloads; raw and processed matrices are rebuilt, not c
 - Many configurations were compared in E1-E4; only the pre-specified H1-H3 tests are free of selection.
 - GSE129705 sub-cohorts come from one registry, so E3 is not fully independent.
 
-## Related work
+## Related work and references
 
-Tao et al. 2021 (PMID 32909363) built the GSE138746 models re-tested here. PMID 42370093 (2026) is an 8-cohort blood
-meta-analysis whose 39-gene signature is benchmarked here on cohorts it did not use. PMID 42315332 (2026) reports high
-baseline NLR with better adalimumab response.
+Tao et al. 2021 [1] built the GSE138746 models re-tested here; GSE129705 comes from Farutin et al. 2019 [2]. Choi et al. 2026 [3] is an 8-cohort blood meta-analysis whose 39-gene signature is benchmarked here on cohorts it did not use. Zhu et al. 2026 [4] report high baseline NLR with better adalimumab response.
+
+1. Tao W, Concepcion AN, Vianen M, et al. Multiomics and machine learning accurately predict clinical response to adalimumab and etanercept therapy in patients with rheumatoid arthritis. Arthritis Rheumatol. 2021. doi:10.1002/art.41516. PMID [32909363](https://pubmed.ncbi.nlm.nih.gov/32909363/).
+2. Farutin V, Prod'homme T, McConnell K, et al. Molecular profiling of rheumatoid arthritis patients reveals an association between innate and adaptive cell populations and response to anti-tumor necrosis factor. Arthritis Res Ther. 2019. doi:10.1186/s13075-019-1999-3. PMID [31647025](https://pubmed.ncbi.nlm.nih.gov/31647025/).
+3. Choi Y, Kim T, Kim HJ, Lee D, Lee KE. Blood-based gene signatures associated with therapeutic response to anti-TNF therapy in rheumatoid arthritis: a combined meta-analytical and machine learning approach. EULAR Rheumatol Open. 2026. doi:10.1016/j.ero.2025.11.022. PMID [42370093](https://pubmed.ncbi.nlm.nih.gov/42370093/).
+4. Zhu J, Hu J, Dai S, et al. High baseline neutrophil-to-lymphocyte ratio is associated with better adalimumab response in patients with rheumatoid arthritis. J Int Med Res. 2026. doi:10.1177/03000605261457287. PMID [42315332](https://pubmed.ncbi.nlm.nih.gov/42315332/).
+5. Boumechache M, Dilekh T, Malki I, Slimani S. Machine learning and artificial intelligence for predicting anti-TNF treatment response in rheumatoid arthritis: a systematic review. Clin Rheumatol. 2026. doi:10.1007/s10067-026-08525-w. PMID [43058391](https://pubmed.ncbi.nlm.nih.gov/43058391/).
+6. Kim TH, Choi SJ, Lee YH, Song GG, Ji JD. Gene expression profile predicting the response to anti-TNF treatment in patients with rheumatoid arthritis; analysis of GEO datasets. Joint Bone Spine. 2014. doi:10.1016/j.jbspin.2014.01.013. PMID [24561023](https://pubmed.ncbi.nlm.nih.gov/24561023/).

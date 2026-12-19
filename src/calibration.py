@@ -52,7 +52,7 @@ if __name__ == "__main__":
     ax[0].set(xlabel="Predicted probability of response", ylabel="Observed response rate", title="Calibration")
     ax[0].legend(fontsize=8)
     for col, style in [("nlr_model", "-"), ("treat_all", "--"), ("treat_none", ":")]:
-        ax[1].plot(nb["threshold"], nb[col], style, label=col)
+        ax[1].plot(nb["threshold"], nb[col], style, label=col.replace("nlr_model", "NLR proxy model").replace("_", " "))
     ax[1].set(ylim=(-0.1, max(0.6, nb["treat_all"].max() + 0.05)), xlabel="Threshold probability",
               ylabel="Net benefit", title="Decision curve")
     ax[1].legend(fontsize=8)
