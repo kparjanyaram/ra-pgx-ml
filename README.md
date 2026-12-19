@@ -9,7 +9,7 @@ published, clearly beats chance on unseen data. The weak signals that exist (a n
 interferon genes) appear only in whole blood. The strongest within-cohort predictor, anti-CCP serostatus, is a
 cohort-selection effect that does not replicate.
 
-> Repository name keeps `pgx` for history; no genotypes are used. This is transcriptomic response prediction.
+> Transcriptomic response prediction only; no genotypes are used (local folder and config keep the old name `ra-pgx-ml`).
 > **Research use only.** Nothing here is fit for treatment decisions.
 
 ## Data
@@ -33,6 +33,8 @@ flowchart LR
   S --> I[improve.py E1-E4<br/>hypotheses.py H1-H3]
   T --> V[validate_explain.py<br/>external AUC, SHAP]
   I --> C[calibration.py<br/>calibration + decision curve]
+  S --> ST[stress_test.py<br/>any gene signature]
+  S --> PW[power.py<br/>sample size]
   V --> R[build_report.py<br/>Word report]
   C --> R
   S --> A[app/streamlit_app.py]
@@ -57,6 +59,8 @@ training at all.
 | NLR proxy, fixed direction, no training | 0.63 / 0.51 / 0.59 in the 3 blood cohorts, pooled 0.58 (0.49-0.67) |
 | Out-of-cohort calibration of NLR proxy | AUC 0.53, Brier 0.253 vs 0.250 base rate: no net clinical benefit |
 | Published 39-gene IFN signature (PMID 42370093), clean cohorts | 0.62 (0.44-0.78) whole blood, 0.49 PBMC |
+| Same signature vs 1,000 random gene sets of equal size | random sets reach 0.62-0.66 (95th pct); p = 0.15 in clean whole blood |
+| Power: patients needed for 80% power to show AUC > 0.5 | AUC 0.60: 260; 0.65: 120; 0.70: 70 (discovery cohort had 24% power for 0.60) |
 
 Full tables and figures: `results/`, and the generated report `docs/RA-PGx-ML_Project_Report.docx`.
 
@@ -67,10 +71,26 @@ pip install -r requirements.txt          # exact versions: requirements.lock
 bash scripts/run_pipeline.sh             # Day-1 pipeline (~3 h, mostly the permutation test)
 bash scripts/run_day2.sh                 # 4-cohort experiments E1-E4 + H1-H3 (~1 h)
 python src/calibration.py                # calibration + decision curve
+python src/power.py                      # sample-size / power curves
 streamlit run app/streamlit_app.py       # explorer: scores vs reference cohorts, no prediction
 ```
 
-All data are public GEO downloads; raw and processed matrices are rebuilt, not committed.
+All data are public GEO downloads. Raw, processed and model files are committed (largest 87 MB) so a clone works
+offline; `data/raw/SHA256SUMS` verifies them.
+
+## Stress-test your own signature
+
+Any blood gene signature can be scored on the 4 cohorts with no training, against 1,000 random gene sets of the same
+size:
+
+```bash
+# .txt: one gene symbol per line (all 'up'); or .csv with columns gene,direction (up/down)
+PYTHONPATH=src python src/stress_test.py --genes my_signature.csv --discovery "GSE129705"
+```
+
+Output (`results/stress_test/<name>.csv`): per-cohort AUC with bootstrap 95% CI, the 95th percentile of random-set
+AUCs, an empirical p-value against random sets, and a `circular` flag for cohorts used to build the signature.
+Examples: `config/signatures/`.
 
 ## Limitations
 
@@ -92,3 +112,7 @@ Tao et al. 2021 [1] built the GSE138746 models re-tested here; GSE129705 comes f
 4. Zhu J, Hu J, Dai S, et al. High baseline neutrophil-to-lymphocyte ratio is associated with better adalimumab response in patients with rheumatoid arthritis. J Int Med Res. 2026. doi:10.1177/03000605261457287. PMID [42315332](https://pubmed.ncbi.nlm.nih.gov/42315332/).
 5. Boumechache M, Dilekh T, Malki I, Slimani S. Machine learning and artificial intelligence for predicting anti-TNF treatment response in rheumatoid arthritis: a systematic review. Clin Rheumatol. 2026. doi:10.1007/s10067-026-08525-w. PMID [43058391](https://pubmed.ncbi.nlm.nih.gov/43058391/).
 6. Kim TH, Choi SJ, Lee YH, Song GG, Ji JD. Gene expression profile predicting the response to anti-TNF treatment in patients with rheumatoid arthritis; analysis of GEO datasets. Joint Bone Spine. 2014. doi:10.1016/j.jbspin.2014.01.013. PMID [24561023](https://pubmed.ncbi.nlm.nih.gov/24561023/).
+
+## Cite
+
+See `CITATION.cff` (GitHub's "Cite this repository" button). Code: MIT license. Data: public NCBI GEO series listed above.

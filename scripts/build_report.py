@@ -43,7 +43,7 @@ def figure(name, caption):
 
 doc.add_heading("RA-PGx-ML: Is the anti-TNF response signal in blood transcriptomes just immune-cell composition?", 0)
 para("Explainable pathway-level machine learning for predicting anti-TNF response in rheumatoid arthritis. "
-     "Note: the repository keeps the name ra-pgx-ml, but this is transcriptomic response prediction; no genotypes are used.")
+     "Note: the local project folder keeps the old name ra-pgx-ml, but this is transcriptomic response prediction; no genotypes are used.")
 
 doc.add_heading("1. Problem statement", 1)
 para("30-40% of rheumatoid arthritis (RA) patients do not respond to anti-TNF biologics such as adalimumab and "
@@ -135,6 +135,18 @@ if (R / "calibration.csv").exists():
     doc.add_heading("Calibration and decision curve (NLR proxy, out-of-cohort)", 2)
     table(pd.read_csv(R / "calibration.csv"))
     figure("calibration_dca.png", "Calibration (left) and decision curve (right) for the out-of-cohort NLR proxy model.")
+if (R / "power.csv").exists():
+    doc.add_heading("Power analysis: how many patients are needed?", 2)
+    para("Simulated binormal cohorts (45% responders), two-sided Mann-Whitney test of AUC > 0.5 at alpha 0.05; "
+         "precision column: patients needed for a 95% CI of +-0.05 (Hanley-McNeil).")
+    table(pd.read_csv(R / "power.csv"))
+    figure("power_curves.png", "Power to show a predictor beats chance, by sample size and true AUC.")
+st = R / "stress_test" / "recurrent_39_PMID42370093.csv"
+if st.exists():
+    doc.add_heading("Signature stress test: 39-gene signature vs random gene sets", 2)
+    para("Each cohort scored with no training; p_vs_random_sets compares the signature with 1,000 random gene sets of "
+         "the same size. Reusable for any signature: src/stress_test.py.")
+    table(pd.read_csv(st))
 figure("shap_summary.png", "Figure 2. SHAP summary of the pooled full model.")
 figure("shap_waterfall.png", "Figure 3. SHAP breakdown for the most confident predicted non-responder.")
 if (R / "findings.txt").exists():

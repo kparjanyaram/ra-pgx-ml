@@ -21,13 +21,15 @@ blood) and 2 platforms (RNA-seq, microarray):
 - Pathway scores add nothing beyond cell composition in any setting.
 - A PBMC-trained model reverses direction in whole blood (AUC 0.33), and PBMC training data harms whole-blood prediction.
 - The best within-cohort "transcriptomic" signal collapses to anti-CCP serostatus, which itself does not replicate.
-- A 2026 39-gene interferon signature scores 0.62 on a clean whole-blood cohort and 0.49 on clean PBMC.
+- A 2026 39-gene interferon signature scores 0.62 on a clean whole-blood cohort and 0.49 on clean PBMC, and does not beat
+  random gene sets of the same size (p = 0.15).
+- Power analysis: showing an AUC of 0.65 needs about 120 patients; the discovery cohort had 63.
 
 ## Why it matters
 Blood biomarker programs for TNF-inhibitor response need matched-tissue, matched-platform validation and
 serostatus-adjusted analyses from the start. This pipeline is a ready-made, checksum-pinned stress test for any new
-candidate signature: drop in a gene list, get clean-cohort AUCs in about an hour.
+candidate signature: drop in a gene list, get clean-cohort AUCs and a random-gene-set null in a few minutes.
 
 ## Ask
 I am looking to discuss this work, apply the stress test to in-house or consortium cohorts, or contribute to a
-biomarker team. Code and report: github.com/kparjanyaram/ra-pgx-ml (available on request while private).
+biomarker team. Code and report: github.com/kparjanyaram/ra-antitnf-stress-test

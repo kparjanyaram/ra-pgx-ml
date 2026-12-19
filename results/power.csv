@@ -1,0 +1,6 @@
+true_auc,n_for_80pct_power,n_for_ci_halfwidth_0_05,"power_GSE138746 discovery (63, 22 R)","power_ETN arm (34, 11 R)","power_3 blood cohorts pooled (151, 78 R)"
+0.6,260,500,0.24,0.14,0.57
+0.65,120,480,0.51,0.28,0.89
+0.7,70,440,0.74,0.46,0.99
+0.75,40,390,0.94,0.67,1.0
+0.8,30,320,0.99,0.87,1.0

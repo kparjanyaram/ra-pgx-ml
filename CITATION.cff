@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this pipeline or the signature stress test, please cite it as below."
+title: "A leakage-free stress test of blood transcriptomic predictors of anti-TNF response in rheumatoid arthritis"
+type: software
+authors:
+  # TODO: replace with your full name (and ORCID if you have one) before minting a Zenodo DOI
+  - alias: kparjanyaram
+repository-code: "https://github.com/kparjanyaram/ra-antitnf-stress-test"
+license: MIT
+version: 0.3.0
+date-released: "2026-12-19"
+keywords: [rheumatoid arthritis, anti-TNF, transcriptomics, machine learning, reproducibility, GEO]

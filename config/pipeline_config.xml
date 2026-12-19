@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- RA-PGx-ML pipeline configuration. Single source of truth for every script and notebook.
      Facts below were checked against GEO on 2026-12-11. -->
-<pipeline name="ra-pgx-ml" version="0.2.0" seed="42">
+<pipeline name="ra-pgx-ml" version="0.3.0" seed="42">
 
   <!-- Tao et al. 2021 (PMID 32909363) already built drug-specific gene-level RF models on GSE138746 (85.9%/79% accuracy),
        with no nested CV and no external cohort. This project asks a different question. -->
